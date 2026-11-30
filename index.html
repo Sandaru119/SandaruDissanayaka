@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandaru Dissanayaka | Trader</title>
+    <meta name="description" content="Sandaru Dissanayaka — Trader & Active Representative. Technical analysis, risk management and market psychology across crypto and forex.">
+    <link rel="icon" type="image/avif" href="icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           TOKENS
+        ============================================================ */
+        :root {
+            --bg: #F2F0E9;
+            --bg-2: #E9E6DC;
+            --card: #FFFFFF;
+            --ink: #0A1B3D;
+            --ink-2: #55627E;
+            --line: rgba(10, 27, 61, 0.16);
+            --line-strong: rgba(10, 27, 61, 0.36);
+            --fill: #0A1B3D;
+            --on-fill: #F2F0E9;
+            --ticker-bg: #0A1B3D;
+            --ticker-ink: #F2F0E9;
+            --shadow: 0 24px 60px -32px rgba(10, 27, 61, 0.55);
+            --ease: cubic-bezier(.22, 1, .36, 1);
+            --maxw: 1280px;
+            --pad: clamp(1.25rem, 4vw, 3rem);
+            --head-h: 74px;
+            --tick-h: 34px;
+        }
+        [data-theme="dark"] {
+            --bg: #060C18;
+            --bg-2: #0A1424;
+            --card: #0C1729;
+            --ink: #F2F0E9;
+            --ink-2: #9AA7C2;
+            --line: rgba(242, 240, 233, 0.16);
+            --line-strong: rgba(242, 240, 233, 0.36);
+            --fill: #F2F0E9;
+            --on-fill: #060C18;
+            --ticker-bg: #F2F0E9;
+            --ticker-ink: #060C18;
+            --shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.85);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color .5s ease, color .5s ease;
+        }
+        body.menu-open { overflow: hidden; }
+        img { display: block; max-width: 100%; height: auto; }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+        section[id] { scroll-margin-top: calc(var(--head-h) + 20px); }
+
+        .wrap {
+            width: 100%;
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 0 var(--pad);
+        }
+
+        /* ============================================================
+           PROGRESS BAR
+        ============================================================ */
+        #progress {
+            position: fixed; top: 0; left: 0;
+            height: 2px; width: 0%;
+            background: var(--ink);
+            z-index: 2000;
+            transition: width .1s linear;
+        }
+
+        /* ============================================================
+           TICKER
+        ============================================================ */
+        .ticker {
+            position: fixed; top: 0; left: 0; right: 0;
+            height: var(--tick-h);
+            background: var(--ticker-bg);
+            color: var(--ticker-ink);
+            display: flex; align-items: center;
+            overflow: hidden;
+            z-index: 1001;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .66rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            transition: transform .5s var(--ease);
+        }
+        body.scrolled .ticker { transform: translateY(-100%); }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 50s linear infinite;
+        }
+        .ticker-grp { display: flex; flex: 0 0 auto; gap: 3rem; padding-right: 3rem; }
+        .ticker-grp span { white-space: nowrap; opacity: .92; }
+        .ticker-grp b { font-weight: 600; }
+
+        /* ============================================================
+           HEADER
+        ============================================================ */
+        header {
+            position: fixed;
+            top: var(--tick-h);
+            left: 0; right: 0;
+            height: var(--head-h);
+            z-index: 1000;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
+            transition: top .5s var(--ease), background .4s;
+        }
+        body.scrolled header { top: 0; }
+        .head-inner {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+        .logo {
+            display: grid; place-items: center;
+            width: 44px; height: 44px;
+            background: var(--fill);
+            color: var(--on-fill);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: .95rem;
+            letter-spacing: .04em;
+            border-radius: 2px;
+            transition: transform .45s var(--ease), background .3s;
+            flex: 0 0 auto;
+        }
+        .logo:hover { transform: rotate(-6deg) scale(1.06); }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 2.75rem;
+        }
+        .nav a {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .72rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            position: relative;
+            padding: .4rem 0;
+            opacity: .8;
+            transition: opacity .3s;
+        }
+        .nav a::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: 0;
+            width: 100%; height: 1px;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform .45s var(--ease);
+        }
+        .nav a:hover { opacity: 1; }
+        .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+        .head-actions { display: flex; align-items: center; gap: .6rem; }
+        .icon-btn {
+            width: 44px; height: 44px;
+            display: grid; place-items: center;
+            border: 1px solid var(--line);
+            border-radius: 2px;
+            font-size: .95rem;
+            transition: background .35s var(--ease), color .35s, border-color .35s, transform .35s;
+        }
+        .icon-btn:hover {
+            background: var(--fill);
+            color: var(--on-fill);
+            border-color: var(--fill);
+            transform: translateY(-2px);
+        }
+        .icon-btn .fa-sun { display: none; }
+        [data-theme="dark"] .icon-btn .fa-moon { display: none; }
+        [data-theme="dark"] .icon-btn .fa-sun { display: inline-block; }
+        .menu-btn { display: none; }
+
+        /* ============================================================
+           HERO
+        ============================================================ */
+        .hero {
+            position: relative;
+            padding: calc(var(--tick-h) + var(--head-h) + 60px) 0 clamp(4rem, 8vw, 7rem);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(to right, var(--line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+            background-size: 88px 88px;
+            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 15%, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 15%, transparent 75%);
+            opacity: .75;
+        }
+        .hero .wrap { position: relative; z-index: 1; }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: clamp(2.5rem, 5vw, 5rem);
+            align-items: center;
+        }
+
+        .eyebrow {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .7rem;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+            display: flex; align-items: center; gap: .9rem;
+            margin-bottom: 1.4rem;
+        }
+        .eyebrow::before {
+            content: ''; width: 40px; height: 1px;
+            background: currentColor;
+        }
+
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: clamp(3rem, 9.2vw, 7.2rem);
+            line-height: .9;
+            letter-spacing: -.045em;
+            text-transform: uppercase;
+            margin-bottom: 1.6rem;
+        }
+        .hero-title .ln { display: block; }
+        .hero-title .it {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: -.02em;
+            line-height: 1.05;
+        }
+
+        .role {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1rem, 1.6vw, 1.2rem);
+            letter-spacing: .01em;
+            margin-bottom: 1.5rem;
+            display: flex; align-items: center; gap: .7rem;
+            flex-wrap: wrap;
+        }
+        .role .dash { width: 28px; height: 1px; background: var(--line-strong); display: inline-block; }
+        .role span { color: var(--ink-2); }
+
+        .lede {
+            color: var(--ink-2);
+            max-width: 50ch;
+            font-size: 1.01rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .hero-actions {
+            display: flex; flex-wrap: wrap; gap: .9rem;
+            margin-bottom: 2.5rem;
+        }
+        .btn {
+            display: inline-flex; align-items: center; gap: .7rem;
+            padding: 1.02rem 1.7rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            border: 1px solid var(--fill);
+            background: var(--fill);
+            color: var(--on-fill);
+            border-radius: 2px;
+            transition: transform .4s var(--ease), box-shadow .4s var(--ease), background .3s, color .3s;
+            will-change: transform;
+        }
+        .btn i { font-size: .8rem; transition: transform .4s var(--ease); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -18px rgba(10, 27, 61, .7); }
+        .btn:hover i { transform: translateX(4px); }
+        .btn.ghost {
+            background: transparent;
+            color: var(--ink);
+            border-color: var(--line-strong);
+        }
+        .btn.ghost:hover {
+            background: var(--fill);
+            color: var(--on-fill);
+            border-color: var(--fill);
+        }
+
+        .socials { display: flex; gap: .6rem; flex-wrap: wrap; }
+        .socials a {
+            width: 44px; height: 44px;
+            display: grid; place-items: center;
+            border: 1px solid var(--line);
+            border-radius: 2px;
+            font-size: .95rem;
+            color: var(--ink);
+            transition: transform .4s var(--ease), background .35s, color .35s, border-color .35s;
+        }
+        .socials a:hover {
+            background: var(--fill);
+            color: var(--on-fill);
+            border-color: var(--fill);
+            transform: translateY(-4px);
+        }
+        .socials svg { width: 18px; height: 18px; fill: currentColor; }
+
+        /* Hero visual */
+        .hero-visual { position: relative; }
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 20px -20px -20px 20px;
+            border: 1px solid var(--line-strong);
+            pointer-events: none;
+            transition: inset .5s var(--ease);
+        }
+        .hero-visual:hover::before { inset: 26px -26px -26px 26px; }
+        .frame {
+            position: relative;
+            border: 1px solid var(--line-strong);
+            background: var(--card);
+            padding: 12px;
+        }
+        .frame img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            filter: grayscale(1) contrast(1.05);
+            transition: filter .7s var(--ease), transform .7s var(--ease);
+        }
+        .frame:hover img { filter: grayscale(0) contrast(1); }
+        .tag {
+            position: absolute;
+            left: -14px;
+            bottom: 34px;
+            background: var(--fill);
+            color: var(--on-fill);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .62rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            padding: .62rem 1rem;
+        }
+
+        /* ============================================================
+           MARQUEE BAND
+        ============================================================ */
+        .band {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            background: var(--bg-2);
+            padding: 1.4rem 0;
+            overflow: hidden;
+            transition: background-color .5s ease;
+        }
+        .band-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 42s linear infinite;
+        }
+        .band-grp { display: flex; align-items: center; flex: 0 0 auto; }
+        .band-grp span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.2rem, 3vw, 2.4rem);
+            font-weight: 500;
+            letter-spacing: -.01em;
+            text-transform: uppercase;
+            padding: 0 1.6rem;
+            white-space: nowrap;
+        }
+        .band-grp i {
+            font-style: normal;
+            font-size: .8rem;
+            opacity: .45;
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ============================================================
+           SECTIONS / HEADINGS
+        ============================================================ */
+        .section { padding: clamp(4rem, 9vw, 8rem) 0; }
+        .section--alt { background: var(--bg-2); transition: background-color .5s ease; }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 2rem;
+            padding-bottom: 1.5rem;
+            margin-bottom: clamp(2.5rem, 5vw, 4rem);
+            border-bottom: 1px solid var(--line-strong);
+        }
+        .section-head .idx {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .68rem;
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+            margin-bottom: .8rem;
+        }
+        .section-head h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 5.4vw, 4rem);
+            line-height: .95;
+            letter-spacing: -.04em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .section-head .sub {
+            font-size: .9rem;
+            color: var(--ink-2);
+            text-align: right;
+            max-width: 30ch;
+            padding-bottom: .35rem;
+        }
+
+        /* ============================================================
+           ABOUT
+        ============================================================ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: clamp(2.5rem, 5vw, 5rem);
+            align-items: start;
+        }
+        .about-fig {
+            border: 1px solid var(--line-strong);
+            background: var(--card);
+            padding: 12px;
+        }
+        .about-fig img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            filter: grayscale(1);
+            transition: filter .7s var(--ease);
+        }
+        .about-fig:hover img { filter: grayscale(0); }
+        .about-fig figcaption {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .64rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+            padding: .85rem .3rem .25rem;
+        }
+
+        .about-text h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.45rem, 2.6vw, 2.2rem);
+            line-height: 1.2;
+            letter-spacing: -.025em;
+            margin-bottom: 1.5rem;
+        }
+        .about-text p { color: var(--ink-2); max-width: 60ch; }
+        .about-text a {
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            transition: text-decoration-thickness .2s;
+        }
+        .about-text a:hover { text-decoration-thickness: 2px; }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+            margin-top: 2.5rem;
+        }
+        .stat {
+            background: var(--bg);
+            padding: 1.75rem 1.25rem;
+            transition: background-color .35s;
+        }
+        .stat:hover { background: var(--card); }
+        .stat .n {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -.04em;
+            margin-bottom: .65rem;
+        }
+        .stat .l {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .64rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+            line-height: 1.4;
+        }
+
+        /* Skills */
+        .skills { margin-top: clamp(3rem, 6vw, 5rem); }
+        .skills-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .68rem;
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+            margin-bottom: .4rem;
+        }
+        .skill-row {
+            display: grid;
+            grid-template-columns: 3.5rem 1fr auto;
+            align-items: baseline;
+            gap: 1rem;
+            padding: 1.5rem 0 .95rem;
+            border-top: 1px solid var(--line);
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .8s var(--ease), transform .8s var(--ease);
+        }
+        .skill-row:last-child { border-bottom: 1px solid var(--line); }
+        .skill-row.in { opacity: 1; transform: none; }
+        .skill-idx {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .68rem;
+            letter-spacing: .12em;
+            color: var(--ink-2);
+        }
+        .skill-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.05rem, 1.9vw, 1.45rem);
+            letter-spacing: -.015em;
+            transition: transform .4s var(--ease);
+        }
+        .skill-row:hover .skill-name { transform: translateX(8px); }
+        .skill-pct {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.05rem, 1.9vw, 1.45rem);
+            font-weight: 600;
+            letter-spacing: -.02em;
+        }
+        .skill-bar {
+            grid-column: 1 / -1;
+            height: 2px;
+            background: var(--line);
+            margin-top: .75rem;
+            overflow: hidden;
+        }
+        .skill-bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--fill);
+            transition: width 1.5s var(--ease) .15s;
+        }
+        .skill-row.in .skill-bar i { width: var(--p, 0%); }
+
+        /* ============================================================
+           STRATEGIES
+        ============================================================ */
+        .strategies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1px solid var(--line-strong);
+        }
+        .strategy {
+            position: relative;
+            padding: clamp(1.75rem, 3vw, 2.9rem);
+            border-right: 1px solid var(--line-strong);
+            background: var(--bg);
+            color: var(--ink);
+            transition: background-color .45s var(--ease), color .45s var(--ease);
+            overflow: hidden;
+        }
+        .strategy:last-child { border-right: none; }
+        .strategy:hover { background: var(--fill); color: var(--on-fill); }
+
+        .strategy .idx {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .68rem;
+            letter-spacing: .22em;
+            opacity: .55;
+            margin-bottom: 2.6rem;
+        }
+        .strategy .icon {
+            display: inline-block;
+            font-size: 1.55rem;
+            margin-bottom: 2.1rem;
+            transition: transform .55s var(--ease);
+        }
+        .strategy:hover .icon { transform: translateY(-6px) rotate(-8deg); }
+        .strategy h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+            letter-spacing: -.025em;
+            margin-bottom: .9rem;
+        }
+        .strategy p {
+            font-size: .92rem;
+            line-height: 1.75;
+            opacity: .78;
+        }
+
+        /* ============================================================
+           CONTACT
+        ============================================================ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(2.5rem, 5vw, 5rem);
+            align-items: start;
+        }
+        .contact-intro {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+            letter-spacing: -.02em;
+            line-height: 1.35;
+            margin-bottom: 2.25rem;
+            max-width: 22ch;
+        }
+        .contact-intro em {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .c-list { border-top: 1px solid var(--line-strong); }
+        .c-item {
+            display: grid;
+            grid-template-columns: 6rem 1fr;
+            gap: 1rem;
+            padding: 1.3rem 0;
+            border-bottom: 1px solid var(--line);
+            transition: padding-left .4s var(--ease);
+        }
+        .c-item:hover { padding-left: .6rem; }
+        .c-item .k {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .64rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+            padding-top: .3rem;
+        }
+        .c-item .v { font-size: .98rem; line-height: 1.55; }
+        .c-item .v a {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            transition: text-decoration-thickness .2s;
+        }
+        .c-item .v a:hover { text-decoration-thickness: 2px; }
+
+        /* Form */
+        .field { margin-bottom: 1.6rem; }
+        .field label {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: .62rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+            margin-bottom: .55rem;
+        }
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--line-strong);
+            border-radius: 0;
+            padding: .8rem 0;
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color .3s;
+        }
+        .field input::placeholder,
+        .field textarea::placeholder { color: var(--ink-2); opacity: .7; }
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            outline: none;
+            border-bottom-color: var(--ink);
+        }
+        .field textarea { resize: vertical; min-height: 110px; }
+        .select-wrap { position: relative; }
+        .select-wrap::after {
+            content: '';
+            position: absolute;
+            right: 2px; top: 1.15rem;
+            width: 8px; height: 8px;
+            border-right: 1.5px solid var(--ink);
+            border-bottom: 1.5px solid var(--ink);
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+        .field select {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+        .field select option { background: var(--bg); color: var(--ink); }
+
+        .form-btn {
+            width: 100%;
+            justify-content: center;
+            margin-top: .6rem;
+        }
+        .form-btn:disabled { opacity: .7; cursor: wait; }
+
+        /* ============================================================
+           FOOTER
+        ============================================================ */
+        footer {
+            background: var(--fill);
+            color: var(--on-fill);
+            padding: clamp(3rem, 6vw, 4.5rem) 0 2rem;
+            transition: background-color .5s ease, color .5s ease;
+        }
+        .foot-marquee {
+            overflow: hidden;
+            border-bottom: 1px solid rgba(128, 128, 128, .35);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.75rem;
+        }
+        .foot-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 34s linear infinite;
+        }
+        .foot-grp { display: flex; flex: 0 0 auto; }
+        .foot-grp span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.2rem, 7.5vw, 5.5rem);
+            font-weight: 700;
+            letter-spacing: -.045em;
+            text-transform: uppercase;
+            padding-right: 2.5rem;
+            white-space: nowrap;
+            opacity: .95;
+        }
+        .foot-grp span.outline {
+            color: transparent;
+            -webkit-text-stroke: 1px currentColor;
+        }
+
+        .foot-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.75rem;
+        }
+        .foot-brand { max-width: 34ch; }
+        .foot-brand .logo {
+            background: var(--on-fill);
+            color: var(--fill);
+            margin-bottom: 1.1rem;
+        }
+        .foot-brand p { font-size: .92rem; opacity: .8; }
+
+        .foot-social { display: flex; gap: .6rem; flex-wrap: wrap; }
+        .foot-social a {
+            width: 44px; height: 44px;
+            display: grid; place-items: center;
+            border: 1px solid rgba(128, 128, 128, .45);
+            border-radius: 2px;
+            font-size: .95rem;
+            transition: transform .4s var(--ease), background .35s, color .35s, border-color .35s;
+        }
+        .foot-social a:hover {
+            background: var(--on-fill);
+            color: var(--fill);
+            border-color: var(--on-fill);
+            transform: translateY(-4px);
+        }
+
+        .foot-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem 2rem;
+            flex-wrap: wrap;
+            padding-top: 1.75rem;
+            border-top: 1px solid rgba(128, 128, 128, .35);
+            font-size: .78rem;
+            opacity: .75;
+        }
+
+        /* ============================================================
+           TO TOP
+        ============================================================ */
+        #toTop {
+            position: fixed;
+            right: 26px; bottom: 26px;
+            width: 48px; height: 48px;
+            display: grid; place-items: center;
+            background: var(--fill);
+            color: var(--on-fill);
+            border-radius: 2px;
+            z-index: 900;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(14px);
+            transition: opacity .4s, transform .4s var(--ease), visibility .4s, box-shadow .4s;
+        }
+        #toTop.show { opacity: 1; visibility: visible; transform: none; }
+        #toTop:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+
+        /* ============================================================
+           REVEAL
+        ============================================================ */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .9s var(--ease), transform .9s var(--ease);
+            transition-delay: var(--d, 0ms);
+        }
+        [data-reveal].in { opacity: 1; transform: none; }
+
+        /* ============================================================
+           RESPONSIVE
+        ============================================================ */
+        @media (max-width: 1020px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-visual { max-width: 460px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-fig { max-width: 460px; }
+            .strategies-grid { grid-template-columns: 1fr; }
+            .strategy { border-right: none; border-bottom: 1px solid var(--line-strong); }
+            .strategy:last-child { border-bottom: none; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .contact-intro { max-width: none; }
+        }
+
+        @media (max-width: 860px) {
+            .menu-btn { display: grid; }
+
+            .nav {
+                position: fixed;
+                inset: 0;
+                z-index: 999;
+                background: var(--bg);
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                gap: .25rem;
+                padding: calc(var(--tick-h) + var(--head-h) + 30px) var(--pad) 2rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform .55s var(--ease), opacity .4s;
+            }
+            .nav.open { transform: none; opacity: 1; pointer-events: auto; }
+            .nav a {
+                width: 100%;
+                font-size: 1.65rem;
+                letter-spacing: -.01em;
+                padding: .9rem 0;
+                border-bottom: 1px solid var(--line);
+                opacity: 1;
+            }
+            .nav a::after { display: none; }
+
+            .section-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .section-head .sub { text-align: left; }
+
+            .stats { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 560px) {
+            .hero-title { font-size: clamp(2.6rem, 12vw, 3.6rem); }
+            .hero-visual::before { display: none; }
+            .tag { left: 12px; bottom: 12px; }
+            .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
+            .c-item { grid-template-columns: 1fr; gap: .25rem; }
+            .c-item .k { padding-top: 0; }
+            .skill-row { grid-template-columns: 2.5rem 1fr auto; }
+            .foot-bottom { flex-direction: column; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+                scroll-behavior: auto !important;
+            }
+            [data-reveal], .skill-row { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll progress -->
+    <div id="progress"></div>
+
+    <!-- Market ticker -->
+    <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+            <div class="ticker-grp">
+                <span>BTC/USD <b>▲ 2.41%</b></span>
+                <span>ETH/USD <b>▲ 1.08%</b></span>
+                <span>EUR/USD <b>▼ 0.23%</b></span>
+                <span>XAU/USD <b>▲ 0.65%</b></span>
+                <span>SOL/USD <b>▲ 4.12%</b></span>
+                <span>GBP/USD <b>▼ 0.11%</b></span>
+                <span>NAS100 <b>▲ 0.88%</b></span>
+                <span>US30 <b>▲ 0.34%</b></span>
+            </div>
+            <div class="ticker-grp">
+                <span>BTC/USD <b>▲ 2.41%</b></span>
+                <span>ETH/USD <b>▲ 1.08%</b></span>
+                <span>EUR/USD <b>▼ 0.23%</b></span>
+                <span>XAU/USD <b>▲ 0.65%</b></span>
+                <span>SOL/USD <b>▲ 4.12%</b></span>
+                <span>GBP/USD <b>▼ 0.11%</b></span>
+                <span>NAS100 <b>▲ 0.88%</b></span>
+                <span>US30 <b>▲ 0.34%</b></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="wrap head-inner">
+            <a href="#home" class="logo" aria-label="Sandaru Dissanayaka — home">SD</a>
+
+            <nav class="nav" id="nav">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#strategies">Strategies</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="head-actions">
+                <button class="icon-btn" id="themeBtn" aria-label="Toggle color theme">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= HERO ================= -->
+        <section id="home" class="hero">
+            <div class="wrap">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <p class="eyebrow" data-reveal>Hi, I'm</p>
+
+                        <h1 class="hero-title" data-reveal style="--d:70ms">
+                            <span class="ln">Sandaru</span>
+                            <span class="ln it">Dissanayaka</span>
+                        </h1>
+
+                        <p class="role" data-reveal style="--d:140ms">
+                            <span class="dash" aria-hidden="true"></span>
+                            Trader &amp; Active Representative
+                        </p>
+
+                        <p class="lede" data-reveal style="--d:200ms">
+                            I analyze market trends and develop trading strategies with a focus on
+                            technical analysis, risk management, and market psychology. Currently
+                            studying at Thurstan College while actively trading cryptocurrency and
+                            forex markets.
+                        </p>
+
+                        <div class="hero-actions" data-reveal style="--d:260ms">
+                            <a href="#contact" class="btn">
+                                Get In Touch <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="#strategies" class="btn ghost">View Strategies</a>
+                        </div>
+
+                        <div class="socials" data-reveal style="--d:320ms">
+                            <a href="https://wa.me/94729934162" title="WhatsApp" aria-label="WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <a href="https://www.instagram.com/sandaru__dissanayaka/" title="Instagram" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://web.facebook.com/profile.php?id=61561221124484" title="Facebook" aria-label="Facebook">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=en&ref=GRO_28502_WKOFE&utm_source=default&utm_medium=web_share_copy"
+                               target="_blank" rel="noopener noreferrer" title="Binance" aria-label="Binance">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M16.624 13.9202l2.7175 2.7154-7.353 7.353-7.353-7.352 2.7175-2.7163 4.6355 4.6595 4.6356-4.6595zm4.6366-4.6366L24 12l-2.7154 2.7164L18.5682 12l2.6924-2.7164zm-9.272.001l2.7163 2.6914-2.7164 2.7174v-.001L9.2721 12l2.7164-2.7154zm-9.2722-.001L5.4088 12l-2.6914 2.6924L0 12l2.7164-2.7164zM11.9885.0115l7.353 7.329-2.7174 2.7154-4.6356-4.6356-4.6355 4.6595-2.7174-2.7154 7.353-7.353z"/>
+                                </svg>
+                            </a>
+                            <a href="https://github.com/Sandaru119" title="GitHub" aria-label="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual" data-reveal style="--d:180ms">
+                        <div class="frame">
+                            <img src="trading.avif" alt="Trading Analysis">
+                            <span class="tag">Ragama · Sri Lanka</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MARQUEE BAND ================= -->
+        <div class="band" aria-hidden="true">
+            <div class="band-track">
+                <div class="band-grp">
+                    <span>Technical Analysis</span><i>✦</i>
+                    <span>Risk Management</span><i>✦</i>
+                    <span>Market Psychology</span><i>✦</i>
+                    <span>Strategy Development</span><i>✦</i>
+                </div>
+                <div class="band-grp">
+                    <span>Technical Analysis</span><i>✦</i>
+                    <span>Risk Management</span><i>✦</i>
+                    <span>Market Psychology</span><i>✦</i>
+                    <span>Strategy Development</span><i>✦</i>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= ABOUT ================= -->
+        <section id="about" class="section">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="idx">01 / About</span>
+                        <h2>About Me</h2>
+                    </div>
+                    <p class="sub">Trader Profile &amp; Statistics</p>
+                </div>
+
+                <div class="about-grid">
+                    <figure class="about-fig" data-reveal>
+                        <img src="tree.avif" alt="Trading Setup">
+                        <figcaption>
+                            <span>Trading Setup</span>
+                            <span>Ragama, LK</span>
+                        </figcaption>
+                    </figure>
+
+                    <div class="about-text">
+                        <h3 data-reveal>Hello! I'm Sandaru, a dedicated trader</h3>
+
+                        <p data-reveal style="--d:80ms">
+                            I am Sandaru Dissanayaka, a 17-year-old ambitious trader from Ragama,
+                            Sri Lanka. Currently working at
+                            <a href="https://equestinstitute.com/" target="_blank" rel="noopener noreferrer">Equest Institute of Higher Education</a>,
+                            I was born on August 30, 2008, and I'm passionate about financial markets,
+                            technical analysis, and trading psychology. I specialize in cryptocurrency
+                            and forex trading, focusing on disciplined risk management and systematic
+                            trading approaches.
+                        </p>
+
+                        <div class="stats">
+                            <div class="stat" data-reveal>
+                                <span class="n" data-count="2" data-suffix="+">2+</span>
+                                <span class="l">Trading Experience</span>
+                            </div>
+                            <div class="stat" data-reveal style="--d:80ms">
+                                <span class="n" data-count="75" data-suffix="%">75%</span>
+                                <span class="l">Win Rate</span>
+                            </div>
+                            <div class="stat" data-reveal style="--d:160ms">
+                                <span class="n" data-count="15" data-suffix="+">15+</span>
+                                <span class="l">Markets Traded</span>
+                            </div>
+                            <div class="stat" data-reveal style="--d:240ms">
+                                <span class="n">1:3</span>
+                                <span class="l">Risk-Reward Ratio</span>
+                            </div>
+                        </div>
+
+                        <div class="skills">
+                            <p class="skills-label" data-reveal>Trading Skills</p>
+
+                            <div class="skill-row" style="--p:92%">
+                                <span class="skill-idx">01</span>
+                                <span class="skill-name">Technical Analysis</span>
+                                <span class="skill-pct">92%</span>
+                                <span class="skill-bar"><i></i></span>
+                            </div>
+
+                            <div class="skill-row" style="--p:88%">
+                                <span class="skill-idx">02</span>
+                                <span class="skill-name">Risk Management</span>
+                                <span class="skill-pct">88%</span>
+                                <span class="skill-bar"><i></i></span>
+                            </div>
+
+                            <div class="skill-row" style="--p:85%">
+                                <span class="skill-idx">03</span>
+                                <span class="skill-name">Market Psychology</span>
+                                <span class="skill-pct">85%</span>
+                                <span class="skill-bar"><i></i></span>
+                            </div>
+
+                            <div class="skill-row" style="--p:90%">
+                                <span class="skill-idx">04</span>
+                                <span class="skill-name">Strategy Development</span>
+                                <span class="skill-pct">90%</span>
+                                <span class="skill-bar"><i></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STRATEGIES ================= -->
+        <section id="strategies" class="section section--alt">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="idx">02 / Strategies</span>
+                        <h2>Trading Strategies</h2>
+                    </div>
+                    <p class="sub">My trading approaches and methodologies</p>
+                </div>
+
+                <div class="strategies-grid">
+                    <article class="strategy" data-reveal>
+                        <span class="idx">01</span>
+                        <span class="icon"><i class="fas fa-bolt"></i></span>
+                        <h3>Scalping</h3>
+                        <p>
+                            Short-term trading strategy focusing on small price movements with quick
+                            entry and exit points. Ideal for volatile markets like cryptocurrency.
+                        </p>
+                    </article>
+
+                    <article class="strategy" data-reveal style="--d:100ms">
+                        <span class="idx">02</span>
+                        <span class="icon"><i class="fas fa-wave-square"></i></span>
+                        <h3>Swing Trading</h3>
+                        <p>
+                            Capturing price swings over several days to weeks using technical
+                            analysis and market momentum indicators.
+                        </p>
+                    </article>
+
+                    <article class="strategy" data-reveal style="--d:200ms">
+                        <span class="idx">03</span>
+                        <span class="icon"><i class="fas fa-arrows-alt-h"></i></span>
+                        <h3>Range Trading</h3>
+                        <p>
+                            Trading within established support and resistance levels, buying at
+                            support and selling at resistance in sideways markets.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section id="contact" class="section">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="idx">03 / Contact</span>
+                        <h2>Contact Me</h2>
+                    </div>
+                    <p class="sub">Let's discuss trading strategies</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-left">
+                        <p class="contact-intro" data-reveal>
+                            Let's talk <em>markets</em>, strategy, or anything trading.
+                        </p>
+
+                        <div class="c-list" data-reveal style="--d:80ms">
+                            <div class="c-item">
+                                <span class="k">Location</span>
+                                <span class="v">
+                                    1050 / E /1,<br>
+                                    Daluggala Waththa, Ragama, Sri Lanka
+                                </span>
+                            </div>
+
+                            <div class="c-item">
+                                <span class="k">Email</span>
+                                <span class="v">
+                                    <a href="mailto:Ay0san@proton.me">Ay0san@proton.me</a>
+                                </span>
+                            </div>
+
+                            <div class="c-item">
+                                <span class="k">Phone</span>
+                                <span class="v">
+                                    <a href="tel:+94729934162">+94 72 993 4162</a>
+                                </span>
+                            </div>
+
+                            <div class="c-item">
+                                <span class="k">Working</span>
+                                <span class="v">
+                                    <a href="https://equestinstitute.com/" target="_blank" rel="noopener noreferrer">Equest Institute of Higher Education</a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-right" data-reveal style="--d:140ms">
+                        <form id="contactForm" novalidate>
+                            <div class="field">
+                                <label for="f-name">Your Name</label>
+                                <input type="text" id="f-name" placeholder="Jane Doe" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="f-email">Your Email</label>
+                                <input type="email" id="f-email" placeholder="you@example.com" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="f-topic">Inquiry Type</label>
+                                <div class="select-wrap">
+                                    <select id="f-topic" required>
+                                        <option value="" disabled selected>Select Inquiry Type</option>
+                                        <option value="trading">Trading Discussion</option>
+                                        <option value="strategy">Strategy Sharing</option>
+                                        <option value="analysis">Market Analysis</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="f-msg">Your Message</label>
+                                <textarea id="f-msg" rows="5" placeholder="Tell me what's on your mind…" required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn form-btn">
+                                Send Message <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="wrap">
+            <div class="foot-marquee" aria-hidden="true">
+                <div class="foot-track">
+                    <div class="foot-grp">
+                        <span>Sandaru Dissanayaka</span>
+                        <span class="outline">Trader</span>
+                        <span>Sandaru Dissanayaka</span>
+                        <span class="outline">Trader</span>
+                    </div>
+                    <div class="foot-grp">
+                        <span>Sandaru Dissanayaka</span>
+                        <span class="outline">Trader</span>
+                        <span>Sandaru Dissanayaka</span>
+                        <span class="outline">Trader</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <a href="#home" class="logo" aria-label="Back to top">SD</a>
+                    <p>Analyzing markets, managing risks, and developing profitable trading strategies.</p>
+                </div>
+
+                <div class="foot-social">
+                    <a href="https://wa.me/94729934162" title="WhatsApp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/sandaru__dissanayaka/" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://web.facebook.com/profile.php?id=61561221124484" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="https://github.com/Sandaru119" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+
+            <div class="foot-bottom">
+                <p>© 2026 Sandaru Dissanayaka. All Rights Reserved.</p>
+                <p>Trading involves risk. Past performance is not indicative of future results.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button id="toTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        /* ============================================================
+           THEME
+        ============================================================ */
+        (function () {
+            const root = document.documentElement;
+            const btn = document.getElementById('themeBtn');
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const initial = saved || (prefersDark ? 'dark' : 'light');
+            root.setAttribute('data-theme', initial);
+
+            btn.addEventListener('click', () => {
+                const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                root.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+            });
+
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                if (!localStorage.getItem('theme')) {
+                    root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+                }
+            });
+        })();
+
+        /* ============================================================
+           MOBILE MENU
+        ============================================================ */
+        (function () {
+            const nav = document.getElementById('nav');
+            const btn = document.getElementById('menuBtn');
+            const icon = btn.querySelector('i');
+
+            const close = () => {
+                nav.classList.remove('open');
+                document.body.classList.remove('menu-open');
+                btn.setAttribute('aria-expanded', 'false');
+                icon.className = 'fas fa-bars';
+            };
+
+            btn.addEventListener('click', () => {
+                const open = nav.classList.toggle('open');
+                document.body.classList.toggle('menu-open', open);
+                btn.setAttribute('aria-expanded', String(open));
+                icon.className = open ? 'fas fa-times' : 'fas fa-bars';
+            });
+
+            nav.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') close();
+            });
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 860) close();
+            });
+        })();
+
+        /* ============================================================
+           SCROLL: progress, header state, back-to-top
+        ============================================================ */
+        (function () {
+            const bar = document.getElementById('progress');
+            const toTop = document.getElementById('toTop');
+
+            const onScroll = () => {
+                const y = window.scrollY || document.documentElement.scrollTop;
+                document.body.classList.toggle('scrolled', y > 40);
+                toTop.classList.toggle('show', y > 600);
+
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (max > 0 ? Math.min((y / max) * 100, 100) : 0) + '%';
+            };
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            onScroll();
+
+            toTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+
+        /* ============================================================
+           REVEAL + COUNTERS
+        ============================================================ */
+        (function () {
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            const runCount = (el) => {
+                const target = parseFloat(el.dataset.count);
+                const suffix = el.dataset.suffix || '';
+                if (Number.isNaN(target)) return;
+
+                if (reduce) {
+                    el.textContent = target + suffix;
+                    return;
+                }
+
+                const duration = 1500;
+                const start = performance.now();
+
+                const frame = (now) => {
+                    const p = Math.min((now - start) / duration, 1);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    el.textContent = Math.round(target * eased) + suffix;
+                    if (p < 1) requestAnimationFrame(frame);
+                    else el.textContent = target + suffix;
+                };
+                requestAnimationFrame(frame);
+            };
+
+            if (!('IntersectionObserver' in window)) {
+                document.querySelectorAll('[data-reveal], .skill-row').forEach(el => el.classList.add('in'));
+                document.querySelectorAll('[data-count]').forEach(runCount);
+                return;
+            }
+
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+
+                    el.classList.add('in');
+
+                    if (el.hasAttribute('data-count') && !el.dataset.counted) {
+                        el.dataset.counted = '1';
+                        runCount(el);
+                    }
+
+                    io.unobserve(el);
+                });
+            }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+
+            document.querySelectorAll('[data-reveal], .skill-row').forEach(el => io.observe(el));
+            document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
+        })();
+
+        /* ============================================================
+           CONTACT FORM (demo)
+        ============================================================ */
+        (function () {
+            const form = document.getElementById('contactForm');
+            if (!form) return;
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = form.querySelector('#f-name').value.trim();
+                const email = form.querySelector('#f-email').value.trim();
+                const btn = form.querySelector('button[type="submit"]');
+                const original = btn.innerHTML;
+
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
+
+                setTimeout(() => {
+                    alert(`Thank you, ${name}! Your trading inquiry has been received. I'll get back to you soon at ${email}.`);
+                    form.reset();
+                    btn.disabled = false;
+                    btn.innerHTML = original;
+                }, 1400);
+            });
+        })();
+    </script>
+</body>
+</html>
